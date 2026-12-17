@@ -1,0 +1,56 @@
+{
+  "title": "US Federal Grants.gov Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Topic or keyword to search federal grants (e.g. artificial intelligence, cybersecurity, clean energy, SBIR, healthcare). Leave empty to pull latest open grants across all agencies.",
+      "editor": "textfield",
+      "default": "artificial intelligence",
+      "prefill": "artificial intelligence"
+    },
+    "opportunityStatuses": {
+      "title": "Opportunity Statuses",
+      "type": "array",
+      "description": "Filter by Grants.gov status: 'posted' (open now), 'forecasted' (upcoming), 'closed', or 'archived'.",
+      "editor": "stringList",
+      "default": [
+        "posted"
+      ],
+      "prefill": [
+        "posted"
+      ]
+    },
+    "agencyCodes": {
+      "title": "Agency Codes (Optional)",
+      "type": "array",
+      "description": "Optional federal agency codes (e.g. NSF, HHS, DOE, DOD, NASA, USDA). Leave empty for all federal agencies.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxResults": {
+      "title": "Max Grants to Extract",
+      "type": "integer",
+      "description": "Maximum number of federal grant records to extract (1-500).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 15
+    },
+    "includeFullDetails": {
+      "title": "Fetch Full Grant Details & Contact Email",
+      "type": "boolean",
+      "description": "Enrich each grant via Grants.gov fetchOpportunity API to get award ceiling/floor, eligibility types, agency contact email, and clean synopsis.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Detail Concurrency",
+      "type": "integer",
+      "description": "Concurrent detail lookups (1-8).",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 4
+    }
+  }
+}

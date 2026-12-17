@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "us-federal-grants-gov-scraper",
+  "title": "US Federal Grants & Funding Opportunities (Grants.gov)",
+  "description": "Extract live US federal grant opportunities from official Grants.gov APIs: award ceilings & floors, estimated funding, deadlines, eligible entities, agency contact emails, and clean synopses.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

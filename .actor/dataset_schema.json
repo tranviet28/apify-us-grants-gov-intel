@@ -1,0 +1,65 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "opportunityId": { "type": "string" },
+      "opportunityNumber": { "type": "string" },
+      "title": { "type": "string" },
+      "agency": { "type": "string" },
+      "agencyCode": { "type": ["string", "null"] },
+      "status": { "type": "string" },
+      "openDate": { "type": ["string", "null"] },
+      "closeDate": { "type": ["string", "null"] },
+      "daysUntilClose": { "type": ["integer", "null"] },
+      "awardCeilingUsd": { "type": ["number", "null"] },
+      "awardFloorUsd": { "type": ["number", "null"] },
+      "estimatedTotalFundingUsd": { "type": ["number", "null"] },
+      "expectedAwards": { "type": ["integer", "null"] },
+      "costSharingRequired": { "type": ["boolean", "null"] },
+      "agencyContactEmail": { "type": ["string", "null"] },
+      "eligibleApplicants": { "type": "array", "items": { "type": "string" } },
+      "fundingCategories": { "type": "array", "items": { "type": "string" } },
+      "cfdaNumbers": { "type": "array", "items": { "type": "string" } },
+      "synopsisText": { "type": ["string", "null"] },
+      "grantUrl": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "US Federal Grants Overview",
+      "transformation": {
+        "fields": [
+          "opportunityNumber",
+          "title",
+          "agency",
+          "status",
+          "closeDate",
+          "daysUntilClose",
+          "awardCeilingUsd",
+          "estimatedTotalFundingUsd",
+          "agencyContactEmail",
+          "eligibleApplicants",
+          "grantUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "opportunityNumber": { "label": "Opp #", "format": "text" },
+          "title": { "label": "Grant Title", "format": "text" },
+          "agency": { "label": "Federal Agency", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "closeDate": { "label": "Close Date", "format": "text" },
+          "daysUntilClose": { "label": "Days Left", "format": "number" },
+          "awardCeilingUsd": { "label": "Award Ceiling ($)", "format": "number" },
+          "estimatedTotalFundingUsd": { "label": "Total Pool ($)", "format": "number" },
+          "agencyContactEmail": { "label": "Agency Contact", "format": "text" },
+          "eligibleApplicants": { "label": "Eligibility", "format": "array" },
+          "grantUrl": { "label": "Grants.gov Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

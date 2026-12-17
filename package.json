@@ -1,0 +1,27 @@
+{
+  "name": "apify-us-grants-gov-intel",
+  "version": "1.0.0",
+  "description": "Search and extract live US Federal Grants & Funding Opportunities from official Grants.gov APIs with award ceilings, eligibility, agency contact emails, deadlines, and clean synopses.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "cli": "node src/cli.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "keywords": [
+    "apify-actor",
+    "grants-gov",
+    "federal-grants",
+    "government-funding",
+    "rfp",
+    "sbir",
+    "b2b",
+    "mcp"
+  ],
+  "author": "tranviet28",
+  "license": "MIT"
+}
